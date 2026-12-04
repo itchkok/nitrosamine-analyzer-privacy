@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy for Nitrosamine Analyzer</title>
+<meta name="description" content="Privacy policy for the Nitrosamine Analyzer Android app. No accounts, no analytics, no server.">
+<meta name="robots" content="index, follow">
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 2.5rem 1.25rem 6rem; max-width: 46rem;
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+  color: #1a1a1a; background: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .5rem; letter-spacing: -.02em; }
+h2 {
+  font-size: 1.2rem; margin: 2.5rem 0 .75rem; padding-top: 1.5rem;
+  border-top: 1px solid #e6e6e6; letter-spacing: -.01em;
+}
+p, li { margin: 0 0 1rem; }
+ul { padding-left: 1.4rem; }
+li { margin-bottom: .85rem; }
+a { color: #0f766e; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+code {
+  font: .88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #f1f5f4; padding: .15em .4em; border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+strong { font-weight: 650; }
+hr { display: none; }
+.updated { color: #5c6b68; font-size: .95rem; margin: 0 0 2rem; }
+footer {
+  margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid #e6e6e6;
+  color: #5c6b68; font-size: .9rem;
+}
+@media (prefers-color-scheme: dark) {
+  body { color: #e8eaea; background: #121615; }
+  h2 { border-color: #2a3230; }
+  a { color: #5eead4; }
+  code { background: #1e2523; }
+  .updated, footer { color: #93a3a0; }
+  footer { border-color: #2a3230; }
+}
+</style>
+</head>
+<body>
+<h1>Privacy policy for Nitrosamine Analyzer</h1>
+<p class="updated"><strong>Last updated: 4 December 2026</strong></p>
+<p>This policy explains what the Nitrosamine Analyzer Android app does with your data. The short version: the app has no server, no account and no analytics, and it collects nothing about you.</p>
+<h2>What the app collects</h2>
+<p><strong>Nothing.</strong> The app has no accounts, no sign-in, no analytics, no advertising, no crash reporting and no tracking of any kind. The developer receives no data about you or your use of the app, and cannot see what you analyse.</p>
+<h2>What stays on your device</h2>
+<ul>
+  <li><strong>Structures you analyse.</strong> All chemistry runs on your device, using a bundled copy of the RDKit cheminformatics toolkit compiled to WebAssembly. That covers structure parsing, nitrosatable site detection, building the predicted N-nitroso structures, CPCA scoring and structure drawing. Nothing about a structure you analyse is ever transmitted to the developer.</li>
+  <li><strong>Your saved screenings.</strong> The app keeps a history of your results so you can reopen them. It is written to a single file, <code>history.json</code>, in the app&#x27;s own private storage, which other apps cannot read. It holds the most recent 200 screenings and discards older ones. Structure drawings are stripped out before saving, so the file holds the figures and the reasoning, not the images. You can delete any single record, or clear the whole history, from the history screen. Uninstalling the app deletes the file.</li>
+  <li><strong>Your settings.</strong> Language, theme and your API key (if you add one) are stored in the app&#x27;s own private storage on your device. Uninstalling the app deletes them.</li>
+</ul>
+<h2>Exporting a report</h2>
+<p>You can export a saved screening as a PDF report or a CSV table. The file is written to the app&#x27;s temporary storage and then handed to Android&#x27;s share sheet, where <strong>you</strong> choose what happens to it. Nothing is uploaded anywhere by the app. Once you pick an app to send it to, that file is subject to whatever that app does with it, which is outside the control of this app and of its developer. Exported reports are always in English, whatever language the interface is set to.</p>
+<h2>When the app contacts the internet</h2>
+<p>The app works offline. It makes a network request only in these three cases, and only when you actively ask for that feature:</p>
+<p><strong>1. Looking up a molecule by name or CAS number.</strong> The name or CAS number you type is sent to PubChem, a public chemical database operated by the US National Center for Biotechnology Information (NCBI), to retrieve the structure. Nothing else is sent. PubChem&#x27;s privacy policy: <a href="https://www.ncbi.nlm.nih.gov/home/about/policies/">https://www.ncbi.nlm.nih.gov/home/about/policies/</a></p>
+<p>You can avoid this entirely by pasting a SMILES string instead, which is processed on your device.</p>
+<p><strong>2. Reading a structure from a photo.</strong> If, and only if, you add your own API key in Settings and then analyse a photo, that photo is sent to the AI provider you selected, either Anthropic or OpenAI, to be converted into a chemical structure. The request goes directly from your device to that provider using your key; it does not pass through any server belonging to the developer.</p>
+<p>Your API key is stored only on your device and is sent only to the provider you chose. The developer never receives it. The provider&#x27;s handling of the photo is governed by your own agreement with them:</p>
+<ul>
+  <li>Anthropic: <a href="https://www.anthropic.com/legal/privacy">https://www.anthropic.com/legal/privacy</a></li>
+  <li>OpenAI: <a href="https://openai.com/policies/privacy-policy">https://openai.com/policies/privacy-policy</a></li>
+</ul>
+<p>Do not photograph confidential or unpublished structures unless your agreement with that provider permits it. If you do not add an API key, the app never contacts an AI provider.</p>
+<p><strong>3. A local connection inside your own device.</strong> The app runs its chemistry engine in a WebView served from <code>http://127.0.0.1</code> on your device. This traffic never leaves the phone and is not reachable by anything else, on your network or otherwise.</p>
+<h2>Permissions</h2>
+<ul>
+  <li><strong>Internet.</strong> Only for the three cases above.</li>
+  <li><strong>Camera and photo access.</strong> Only when you choose to take or pick a photo. Photos are not stored by the app and are not sent anywhere unless you have configured an API key and analyse them.</li>
+</ul>
+<h2>Children</h2>
+<p>The app is a professional tool for pharmaceutical scientists and is not directed at children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the updated version will be published with the app and the date above will change.</p>
+<h2>Contact</h2>
+<p>Questions about this policy can be sent to <a href="mailto:itchkok@gmail.com">itchkok@gmail.com</a>, which is also the support address shown on the app&#x27;s Google Play listing.</p>
+<footer>This page is generated from the policy kept with the app's source. It is the authoritative version referenced by the app's Google Play listing.</footer>
+</body>
+</html>
