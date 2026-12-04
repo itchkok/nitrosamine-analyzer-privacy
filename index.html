@@ -75,8 +75,8 @@ footer {
 <p><strong>3. A local connection inside your own device.</strong> The app runs its chemistry engine in a WebView served from <code>http://127.0.0.1</code> on your device. This traffic never leaves the phone and is not reachable by anything else, on your network or otherwise.</p>
 <h2>Permissions</h2>
 <ul>
-  <li><strong>Internet.</strong> Only for the three cases above.</li>
-  <li><strong>Camera and photo access.</strong> Only when you choose to take or pick a photo. Photos are not stored by the app and are not sent anywhere unless you have configured an API key and analyse them.</li>
+  <li><strong>Internet.</strong> The only permission the app declares, and it is used only for the cases above.</li>
+  <li><strong>Camera and photos.</strong> The app holds no camera or storage permission. When you choose to photograph or pick a structure, Android&#x27;s own camera app and photo picker handle it and hand back the single image you selected. The app cannot reach your camera or your photo library on its own. Photos are not stored by the app and are not sent anywhere unless you have configured an API key and analyse them.</li>
 </ul>
 <h2>Children</h2>
 <p>The app is a professional tool for pharmaceutical scientists and is not directed at children.</p>
